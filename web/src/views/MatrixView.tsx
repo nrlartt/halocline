@@ -212,9 +212,9 @@ export function MatrixView({ topology, onFocusCorridor, onInspectEvidence }: Mat
               <div style={{ display: 'grid', gap: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                   <div className="mono" style={{ fontSize: 11.5 }}>
-                    <b>Total {fmtUsd(walletSnap.totalValueUsd)}</b> · {walletSnap.solBalance} SOL (
-                    {fmtUsd(walletSnap.solValueUsd)}) · SPL {fmtUsd(walletSnap.splValueUsd)} (
-                    {walletSnap.splTokenCount})
+                    <b>Total {fmtUsd(walletSnap.totalValueUsd)}</b> ·{' '}
+                    {Number(walletSnap.solBalance.toFixed(4))} SOL ({fmtUsd(walletSnap.solValueUsd)}
+                    ) · SPL {fmtUsd(walletSnap.splValueUsd)} ({walletSnap.splTokenCount})
                   </div>
                   <div style={{ display: 'flex', gap: 4 }}>
                     {walletSnap.evidenceIds.slice(0, 2).map((eid) => (
