@@ -2,14 +2,15 @@
 
 **Autonomous Solana Cross-Pool Capital Rotation Topology, Wallet Cohort Intelligence, and Self-Auditing Execution Desk.**
 
+[![Live Terminal](https://img.shields.io/badge/Live%20Terminal-halocline--production.up.railway.app-14F195.svg)](https://halocline-production.up.railway.app)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg)](tsconfig.json)
 [![Solana](https://img.shields.io/badge/Solana-Mainnet%20RPC%20%2B%20Blinks-14F195.svg)](#how-solana-is-used)
 [![CoinGecko API](https://img.shields.io/badge/Data-CoinGecko%20API-8DC63F.svg)](https://www.coingecko.com/en/api)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Halocline maps live capital migration across Solana decentralized exchanges at the individual signer-wallet level. Instead of watching isolated token pairs, the engine correlates cross-pool DEX swap tapes in real time, extracts directed wallet hops (`SELL Pool A -> BUY Pool B`), separates institutional **Capital Waves** from synchronized micro-ticket **Swarm Clusters**, verifies destination liquidity through batched Solana Mainnet RPC and Jupiter swap quotes, answers natural-language queries with a **Zero-Hallucination Numeric Grounding Verifier (`⌘K`)**, and runs a self-auditing autonomous execution desk where every number links back to its sanitized upstream JSON record.
+> **Live App:** [halocline-production.up.railway.app](https://halocline-production.up.railway.app) · **Documentation:** [Architecture & Rotation Math](docs/ARCHITECTURE.md) · [REST API, Solana Actions & MCP](docs/API_AND_MCP.md) · [Deployment Guide](docs/DEPLOYMENT.md)
 
-> **Documentation:** [Architecture & Rotation Math](docs/ARCHITECTURE.md) · [REST API, Solana Actions & MCP](docs/API_AND_MCP.md) · [Deployment Guide](docs/DEPLOYMENT.md)
+Halocline maps live capital migration across Solana decentralized exchanges at the individual signer-wallet level. Instead of watching isolated token pairs, the engine correlates cross-pool DEX swap tapes in real time, extracts directed wallet hops (`SELL Pool A -> BUY Pool B`), separates institutional **Capital Waves** from synchronized micro-ticket **Swarm Clusters**, verifies destination liquidity through batched Solana Mainnet RPC and Jupiter swap quotes, answers natural-language queries with a **Zero-Hallucination Numeric Grounding Verifier (`⌘K`)**, and runs a self-auditing autonomous execution desk where every number links back to its sanitized upstream JSON record.
 
 ---
 
