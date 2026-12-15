@@ -1,5 +1,5 @@
 import { haloclineAgent } from '../agent/desk.js';
-import { answerGroundedQuery } from '../engine/brief.js';
+import { answerGroundedQueryWithLlm } from '../engine/brief.js';
 import { evidenceLedger } from '../engine/evidence.js';
 
 export interface McpToolDefinition {
@@ -156,10 +156,12 @@ export async function handleMcpJsonRpc(req: JsonRpcRequest): Promise<Record<stri
         data = haloclineAgent.getDeskState();
       } else if (name === 'ask_halocline_agent') {
         const query = String(args.query || '').trim();
-        data = answerGroundedQuery(
+        const pulse = await haloclineAgent.getSectorPulse().catch(() => ({ sectors: [] }));
+        data = await answerGroundedQueryWithLlm(
           query,
           haloclineAgent.getTopology(),
           haloclineAgent.getDeskState(),
+          pulse.sectors,
         );
       } else if (name === 'get_evidence_record') {
         const eid = String(args.evidenceId || '').trim();

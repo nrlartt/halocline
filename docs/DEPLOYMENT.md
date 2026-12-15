@@ -47,9 +47,10 @@ Configure these variables in `.env` locally or in your cloud provider dashboard 
 | `COINGECKO_API_TIER` | `auto` | Tier selection: `auto` \| `pro` \| `analyst` \| `demo` \| `public`. |
 | `SOLANA_RPC_URL` | `https://api.mainnet-beta.solana.com` | Solana Mainnet JSON-RPC endpoint (compatible with standard or custom RPC nodes). |
 | `PATROL_INTERVAL_SEC` | `90` | Autonomous patrol interval in seconds (enforced minimum `30`). |
-| `LLM_PROVIDER` | `none` | Optional narrative refinement provider (`none` \| `openai` \| `anthropic` \| `gemini`). |
-| `LLM_API_KEY` | *(empty)* | Optional API key when `LLM_PROVIDER` is enabled. |
-| `LLM_MODEL` | *(empty)* | Optional model identifier for `LLM_PROVIDER`. |
+| `LLM_PROVIDER` | `opencode` | Narrative synthesis provider (`none` \| `opencode` \| `openai` \| `anthropic` \| `gemini`). Auto-selects `opencode` when `LLM_API_KEY` is provided. |
+| `LLM_BASE_URL` | `https://opencode.ai/zen/v1` | OpenAI-compatible chat completions base URL. |
+| `LLM_API_KEY` | *(empty)* | Optional API key for grounded free-form query synthesis. |
+| `LLM_MODEL` | `deepseek-v4.1-flash` | Model identifier (e.g. `deepseek-v4.1-flash` or `deepseek-v4.1-flash-free`). |
 
 ---
 

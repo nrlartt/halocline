@@ -1,3 +1,4 @@
+import { llmClient } from '../clients/llm.js';
 import { verifyNumericGrounding } from './evidence.js';
 import type {
   AgentBriefClaim,
@@ -14,15 +15,11 @@ function fmtUsd(n: number): string {
   return `$${n.toFixed(2)}`;
 }
 
-export function answerGroundedQuery(
-  queryRaw: string,
+function collectAllowedNumbers(
   topology: TopologyGraph,
   desk: DeskState,
-  sectors: SectorPulseItem[] = [],
-): AgentQueryResponse {
-  const query = queryRaw.trim() || 'Summarize current Solana capital rotation';
-  const qLower = query.toLowerCase();
-  const claims: AgentBriefClaim[] = [];
+  sectors: SectorPulseItem[],
+): number[] {
   const allowedNumbers: number[] = [
     topology.cycleCount,
     topology.poolCount,
@@ -39,11 +36,12 @@ export function answerGroundedQuery(
     desk.winRatePct,
   ];
 
-  // Collect numeric groundings from every node, corridor, and desk position
   for (const n of topology.nodes) {
     allowedNumbers.push(
       n.priceUsd,
       n.reserveUsd,
+      n.reserveUsd / 1e3,
+      n.reserveUsd / 1e6,
       n.volume24hUsd,
       n.priceChange1hPct,
       n.inflowUsd,
@@ -56,6 +54,7 @@ export function answerGroundedQuery(
       c.walletCount,
       c.directedHopCount,
       c.totalRotatedUsd,
+      c.totalRotatedUsd / 1e3,
       c.avgUsdPerWallet,
       c.avgDeltaSec,
       c.convictionScore,
@@ -82,6 +81,19 @@ export function answerGroundedQuery(
       s.volume24hUsd / 1e9,
     );
   }
+  return allowedNumbers;
+}
+
+export function answerGroundedQuery(
+  queryRaw: string,
+  topology: TopologyGraph,
+  desk: DeskState,
+  sectors: SectorPulseItem[] = [],
+): AgentQueryResponse {
+  const query = queryRaw.trim() || 'Summarize current Solana capital rotation';
+  const qLower = query.toLowerCase();
+  const claims: AgentBriefClaim[] = [];
+  const allowedNumbers = collectAllowedNumbers(topology, desk, sectors);
 
   // Check if query targets a specific token symbol or mint in the active topology
   const matchedNode = topology.nodes.find(
@@ -274,6 +286,38 @@ export function answerGroundedQuery(
     summary,
     claims,
     evidenceIds,
+  };
+}
+
+export async function answerGroundedQueryWithLlm(
+  queryRaw: string,
+  topology: TopologyGraph,
+  desk: DeskState,
+  sectors: SectorPulseItem[] = [],
+): Promise<AgentQueryResponse> {
+  const base = answerGroundedQuery(queryRaw, topology, desk, sectors);
+  if (!llmClient.isConfigured()) {
+    return base;
+  }
+
+  const allowedNumbers = collectAllowedNumbers(topology, desk, sectors);
+  const synthesis = await llmClient.synthesizeGroundedBrief({
+    query: base.query,
+    topology,
+    desk,
+    sectors,
+    allowedNumbers,
+  });
+
+  if (!synthesis) {
+    return base;
+  }
+
+  return {
+    ...base,
+    narrative: synthesis.narrative,
+    narrativeGrounded: synthesis.grounded,
+    modelUsed: synthesis.modelUsed,
   };
 }
 

@@ -1,9 +1,10 @@
 import { Router, type Request, type Response } from 'express';
 import { haloclineAgent } from '../agent/desk.js';
 import { coingeckoClient } from '../clients/coingecko.js';
+import { llmClient } from '../clients/llm.js';
 import { isValidSolanaAddress, solanaRpcClient } from '../clients/solana.js';
 import { appConfig, getSolanaRpcHost } from '../config/env.js';
-import { answerGroundedQuery } from '../engine/brief.js';
+import { answerGroundedQueryWithLlm } from '../engine/brief.js';
 import { evidenceLedger } from '../engine/evidence.js';
 import { handleMcpJsonRpc, type JsonRpcRequest } from '../mcp/tools.js';
 import type { EvidenceSource } from '../../../shared/types.js';
@@ -19,6 +20,8 @@ apiRouter.get('/health', (_req: Request, res: Response) => {
     coingeckoKeyConfigured: Boolean(appConfig.coingeckoApiKey),
     solanaRpcHost: getSolanaRpcHost(),
     evidenceCount: evidenceLedger.count(),
+    llmConfigured: llmClient.isConfigured(),
+    llmModel: llmClient.getModelLabel(),
   });
 });
 
@@ -134,7 +137,7 @@ apiRouter.get('/pulse', async (_req: Request, res: Response) => {
 apiRouter.post('/agent/ask', async (req: Request, res: Response) => {
   const query = String(req.body?.query || '').trim();
   const pulse = await haloclineAgent.getSectorPulse().catch(() => ({ sectors: [] }));
-  const response = answerGroundedQuery(
+  const response = await answerGroundedQueryWithLlm(
     query,
     haloclineAgent.getTopology(),
     haloclineAgent.getDeskState(),

@@ -92,7 +92,7 @@ export function AgentQueryModal({
             className="mono"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Ask Halocline about whale waves, sniper swarms, token symbols, or desk PnL…"
+            placeholder="Ask anything about live Solana flows, wallets, risk, or desk positions…"
             style={{
               flex: 1,
               background: 'transparent',
@@ -154,11 +154,34 @@ export function AgentQueryModal({
                       ? `100% Grounded (${result.checkedNumberCount} nums checked)`
                       : 'Check grounding'}
                   </span>
-                  <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-3)' }}>
-                    intent: {result.intent}
-                  </span>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                    {result.modelUsed && (
+                      <span className="mono" style={{ fontSize: 10.5, color: 'var(--teal)' }}>
+                        {result.modelUsed}
+                        {result.narrativeGrounded === false ? ' · unverified nums' : ''}
+                      </span>
+                    )}
+                    <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-3)' }}>
+                      intent: {result.intent}
+                    </span>
+                  </div>
                 </div>
-                <div style={{ fontWeight: 600, fontSize: 13.5 }}>{result.summary}</div>
+                {result.narrative && (
+                  <div
+                    style={{
+                      fontSize: 13.5,
+                      lineHeight: 1.5,
+                      color: 'var(--ink-1)',
+                      padding: '8px 10px',
+                      borderRadius: 5,
+                      background: 'var(--bg-surface)',
+                      border: '1px solid var(--line-strong)',
+                    }}
+                  >
+                    {result.narrative}
+                  </div>
+                )}
+                <div style={{ fontWeight: 600, fontSize: 13 }}>{result.summary}</div>
               </div>
 
               {result.claims.map((c, idx) => (

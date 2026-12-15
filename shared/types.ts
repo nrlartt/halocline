@@ -313,6 +313,9 @@ export interface AgentQueryResponse {
   groundingVerified: boolean;
   checkedNumberCount: number;
   summary: string;
+  narrative?: string;
+  narrativeGrounded?: boolean;
+  modelUsed?: string;
   claims: AgentBriefClaim[];
   evidenceIds: string[];
 }
@@ -358,4 +361,6 @@ export interface SystemStatus {
   coingeckoKeyConfigured: boolean;
   solanaRpcHost: string;
   evidenceCount: number;
+  llmConfigured?: boolean;
+  llmModel?: string | null;
 }
